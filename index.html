@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free QR Code Generator - Create, Preview & Download QR Codes</title>
+
+<meta name="description" content="Generate QR codes for URL, text, phone, email, SMS, contact cards, and WiFi. Free online QR code generator with live preview and PNG/SVG downloads.">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+	--bg: #eef2f7;
+	--panel: #ffffff;
+	--text: #172033;
+	--muted: #5e677a;
+	--border: #d9dfeb;
+	--primary: #0a66ff;
+	--primary-dark: #084fc5;
+	--success: #1f9d55;
+	--success-dark: #177742;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: "Segoe UI", Arial, sans-serif;
+	background: radial-gradient(circle at 10% 10%, #f9fbff 0%, var(--bg) 50%, #e8eef8 100%);
+	margin: 0;
+	color: var(--text);
+}
+
+header {
+	background: #0f172a;
+	color: #ffffff;
+	padding: 28px 16px;
+	text-align: center;
+}
+
+header h1 {
+	margin: 0;
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+header p {
+	margin: 8px 0 0;
+	color: #c7d2fe;
+}
+
+.container {
+	max-width: 860px;
+	margin: 24px auto;
+	background: var(--panel);
+	padding: 24px;
+	border-radius: 14px;
+	box-shadow: 0 18px 38px rgba(19, 31, 58, 0.12);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+}
+
+@media (min-width: 860px) {
+	.grid {
+		grid-template-columns: 1.2fr 1fr;
+		gap: 22px;
+	}
+}
+
+.form-col,
+.preview-col {
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 16px;
+}
+
+.section-title {
+	margin: 0 0 12px;
+	font-size: 0.96rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--muted);
+}
+
+label {
+	display: block;
+	text-align: left;
+	font-size: 0.88rem;
+	color: var(--muted);
+	margin: 10px 0 6px;
+}
+
+input,
+select,
+textarea {
+	width: 100%;
+	padding: 11px 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--text);
+	font: inherit;
+}
+
+textarea {
+	min-height: 84px;
+	resize: vertical;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+}
+
+@media (min-width: 640px) {
+	.row {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.color-tools {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+}
+
+@media (min-width: 640px) {
+	.color-tools {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.color-field {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	gap: 8px;
+	align-items: center;
+}
+
+.color-field input[type="color"] {
+	padding: 0;
+	height: 40px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+}
+
+.swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.swatch-btn {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: 1px solid #cfd7e6;
+	cursor: pointer;
+	padding: 0;
+}
+
+.compact-note {
+	font-size: 0.78rem;
+	color: var(--muted);
+	text-align: left;
+	margin-top: 6px;
+}
+
+button {
+	border: none;
+	border-radius: 8px;
+	padding: 11px 16px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.btn-primary {
+	background: var(--primary);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	background: var(--primary-dark);
+}
+
+.btn-secondary {
+	background: var(--success);
+	color: #fff;
+}
+
+.btn-secondary:hover {
+	background: var(--success-dark);
+}
+
+.btn-muted {
+	background: #eef2f9;
+	color: #1c2745;
+}
+
+.btn-muted:hover {
+	background: #dde5f3;
+}
+
+#qrcode {
+	display: grid;
+	place-items: center;
+	min-height: 260px;
+	padding: 12px;
+	border: 1px dashed var(--border);
+	border-radius: 10px;
+	background: #fbfcff;
+}
+
+#qrcode img,
+#qrcode canvas {
+	max-width: 100%;
+	height: auto;
+}
+
+.note {
+	font-size: 0.82rem;
+	color: var(--muted);
+	margin-top: 10px;
+	text-align: left;
+}
+
+.status {
+	margin-top: 10px;
+	font-size: 0.9rem;
+	min-height: 1.2rem;
+	text-align: left;
+}
+
+.status.error {
+	color: #c53030;
+}
+
+.status.ok {
+	color: #186f3d;
+}
+
+.contrast-warning {
+	color: #b45309;
+	font-size: 0.92em;
+	margin-top: 4px;
+}
+
+footer {
+	margin-top: 34px;
+	padding: 20px;
+	background: #0f172a;
+	color: #c7d2fe;
+	text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>QR Code Generator</h1>
+<p>Create, customize, preview, and download QR codes for common use cases</p>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<section class="form-col">
+<h2 class="section-title">Input</h2>
+
+<label for="type">QR Type</label>
+<select id="type">
+<option value="text">Text / URL</option>
+<option value="phone">Phone Number</option>
+<option value="email">Email</option>
+<option value="sms">SMS</option>
+<option value="vcard">Contact (vCard)</option>
+<option value="wifi">WiFi</option>
+</select>
+
+<label for="preset">Quick Presets</label>
+<select id="preset">
+<option value="">Choose a preset</option>
+<option value="website">Website URL</option>
+<option value="youtube">YouTube Channel</option>
+<option value="instagram">Instagram Profile</option>
+<option value="whatsapp">WhatsApp Chat Link</option>
+<option value="playstore">Google Play App Link</option>
+<option value="appstore">Apple App Store Link</option>
+<option value="maps">Google Maps Location</option>
+</select>
+<p class="compact-note">Selecting a preset fills a starter template you can quickly edit.</p>
+
+<label for="data">Text / URL / Base Input</label>
+<textarea id="data" placeholder="Enter URL or text"></textarea>
+
+<div id="emailFields" style="display:none;">
+<label for="emailTo">Email Address</label>
+<input type="email" id="emailTo" placeholder="name@example.com">
+<label for="emailSubject">Email Subject</label>
+<input type="text" id="emailSubject" placeholder="Subject (optional)">
+<label for="emailBody">Email Body</label>
+<textarea id="emailBody" placeholder="Body (optional)"></textarea>
+</div>
+
+<div id="smsFields" style="display:none;">
+<label for="smsNumber">SMS Number</label>
+<input type="text" id="smsNumber" placeholder="+1 555 123 4567">
+<label for="smsBody">SMS Message</label>
+<textarea id="smsBody" placeholder="Message text"></textarea>
+</div>
+
+<div id="vcardFields" style="display:none;">
+<label for="vName">Full Name</label>
+<input type="text" id="vName" placeholder="Jane Doe">
+<label for="vOrg">Organization</label>
+<input type="text" id="vOrg" placeholder="Company (optional)">
+<label for="vPhone">Phone</label>
+<input type="text" id="vPhone" placeholder="+1 555 123 4567">
+<label for="vEmail">Email</label>
+<input type="email" id="vEmail" placeholder="jane@example.com">
+</div>
+
+<div id="wifiFields" style="display:none;">
+
+<label for="ssid">WiFi Name (SSID)</label>
+<input type="text" id="ssid" placeholder="WiFi Name (SSID)">
+<label for="password">WiFi Password</label>
+<input type="text" id="password" placeholder="WiFi Password">
+<label for="encryption">Encryption</label>
+<select id="encryption">
+<option value="WPA">WPA/WPA2</option>
+<option value="WEP">WEP</option>
+<option value="nopass">Open Network</option>
+</select>
+
+</div>
+
+<div class="row">
+<div>
+<label for="colorDark">QR Color</label>
+<div class="color-field">
+<input type="color" id="colorDark" value="#000000">
+<input type="text" id="colorDarkHex" value="#000000" maxlength="7" aria-label="QR color hex">
+</div>
+</div>
+<div>
+<label for="colorLight">Background Color</label>
+<div class="color-field">
+<input type="color" id="colorLight" value="#ffffff">
+<input type="text" id="colorLightHex" value="#ffffff" maxlength="7" aria-label="Background color hex">
+</div>
+</div>
+</div>
+
+<div class="actions" style="margin-top:8px;">
+<button class="btn-muted" id="swapColorsBtn" type="button">Swap Colors</button>
+<button class="btn-muted" id="resetColorsBtn" type="button">Reset Colors</button>
+</div>
+
+<div class="swatches" id="swatches">
+<button type="button" class="swatch-btn" data-dark="#000000" data-light="#ffffff" style="background:linear-gradient(135deg,#000 50%,#fff 50%);"></button>
+<button type="button" class="swatch-btn" data-dark="#0f172a" data-light="#e2e8f0" style="background:linear-gradient(135deg,#0f172a 50%,#e2e8f0 50%);"></button>
+<button type="button" class="swatch-btn" data-dark="#004225" data-light="#f3fff7" style="background:linear-gradient(135deg,#004225 50%,#f3fff7 50%);"></button>
+<button type="button" class="swatch-btn" data-dark="#8b1d1d" data-light="#fff5f5" style="background:linear-gradient(135deg,#8b1d1d 50%,#fff5f5 50%);"></button>
+<button type="button" class="swatch-btn" data-dark="#312e81" data-light="#eef2ff" style="background:linear-gradient(135deg,#312e81 50%,#eef2ff 50%);"></button>
+</div>
+
+<label for="size">QR Size</label>
+<select id="size">
+<option value="150">150x150</option>
+<option value="200">200x200</option>
+<option value="300">300x300</option>
+<option value="400">400x400</option>
+</select>
+
+<label for="ecc">Error Correction Level</label>
+<select id="ecc">
+<option value="L">Low (L)</option>
+<option value="M" selected>Medium (M)</option>
+<option value="Q">Quartile (Q)</option>
+<option value="H">High (H)</option>
+</select>
+
+<label for="logoInput">Center Logo (optional)</label>
+<input type="file" id="logoInput" accept="image/*">
+<div class="actions" style="margin-top:8px;">
+<button class="btn-muted" id="removeLogoBtn" type="button">Remove Logo</button>
+</div>
+
+<label for="logoScale">Logo Size (%)</label>
+<select id="logoScale">
+<option value="15">15%</option>
+<option value="18" selected>18%</option>
+<option value="20">20%</option>
+<option value="22">22%</option>
+<option value="25">25%</option>
+</select>
+
+<div class="actions">
+<button class="btn-primary" id="generateBtn" type="button">Generate QR Code</button>
+<button class="btn-muted" id="clearBtn" type="button">Clear</button>
+</div>
+
+<p class="note">Live preview updates automatically when you edit fields.</p>
+<p id="status" class="status" aria-live="polite"></p>
+</section>
+
+<div id="contrastWarning" class="contrast-warning" style="display:none;"></div>
+</section>
+
+<section class="preview-col">
+<h2 class="section-title">Preview & Export</h2>
+
+<div id="qrcode"></div>
+
+<div class="actions">
+<button class="btn-secondary" id="downloadPngBtn" type="button">Download PNG</button>
+<button class="btn-secondary" id="downloadSvgBtn" type="button">Download SVG</button>
+<button class="btn-muted" id="copyBtn" type="button">Copy QR Image</button>
+<button class="btn-muted" id="copyShareBtn" type="button">Copy Share Link</button>
+</div>
+
+<p class="note">SVG export keeps quality sharp at any size.</p>
+</section>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Free QR Code Generator Tool</p>
+
+</footer>
+
+<script>
+
+const refs = {
+	type: document.getElementById("type"),
+	data: document.getElementById("data"),
+	wifiFields: document.getElementById("wifiFields"),
+	ssid: document.getElementById("ssid"),
+	password: document.getElementById("password"),
+	encryption: document.getElementById("encryption"),
+	emailFields: document.getElementById("emailFields"),
+	emailTo: document.getElementById("emailTo"),
+	emailSubject: document.getElementById("emailSubject"),
+	emailBody: document.getElementById("emailBody"),
+	smsFields: document.getElementById("smsFields"),
+	smsNumber: document.getElementById("smsNumber"),
+	smsBody: document.getElementById("smsBody"),
+	vcardFields: document.getElementById("vcardFields"),
+	vName: document.getElementById("vName"),
+	vOrg: document.getElementById("vOrg"),
+	vPhone: document.getElementById("vPhone"),
+	vEmail: document.getElementById("vEmail"),
+	preset: document.getElementById("preset"),
+	colorDark: document.getElementById("colorDark"),
+	colorDarkHex: document.getElementById("colorDarkHex"),
+	colorLight: document.getElementById("colorLight"),
+	colorLightHex: document.getElementById("colorLightHex"),
+	swapColorsBtn: document.getElementById("swapColorsBtn"),
+	resetColorsBtn: document.getElementById("resetColorsBtn"),
+	swatches: document.getElementById("swatches"),
+	size: document.getElementById("size"),
+	ecc: document.getElementById("ecc"),
+	logoInput: document.getElementById("logoInput"),
+	removeLogoBtn: document.getElementById("removeLogoBtn"),
+	logoScale: document.getElementById("logoScale"),
+	qrcode: document.getElementById("qrcode"),
+	status: document.getElementById("status"),
+	generateBtn: document.getElementById("generateBtn"),
+	clearBtn: document.getElementById("clearBtn"),
+	downloadPngBtn: document.getElementById("downloadPngBtn"),
+	downloadSvgBtn: document.getElementById("downloadSvgBtn"),
+	copyBtn: document.getElementById("copyBtn"),
+	copyShareBtn: document.getElementById("copyShareBtn")
+};
+
+const eccMap = {
+	L: QRCode.CorrectLevel.L,
+	M: QRCode.CorrectLevel.M,
+	Q: QRCode.CorrectLevel.Q,
+	H: QRCode.CorrectLevel.H
+};
+
+let qr = null;
+let lastPayload = "";
+let lastRenderKey = "";
+let logoImage = null;
+let logoFingerprint = "";
+let lastContrastWarning = false;
+
+const presetMap = {
+	website: "https://example.com",
+	youtube: "https://youtube.com/@yourchannel",
+	instagram: "https://instagram.com/yourprofile",
+	whatsapp: "https://wa.me/15551234567",
+	playstore: "https://play.google.com/store/apps/details?id=com.yourapp",
+	appstore: "https://apps.apple.com/app/id1234567890",
+	maps: "https://maps.google.com/?q=Your+Business+Name"
+};
+
+function setStatus(message, isError) {
+	refs.status.textContent = message;
+	refs.status.className = `status ${isError ? "error" : "ok"}`;
+}
+
+function hexToRgb(hex) {
+	hex = hex.replace(/^#/, "");
+	if (hex.length === 3) {
+		hex = hex.split("").map(x => x + x).join("");
+	}
+	const num = parseInt(hex, 16);
+	return [
+		(num >> 16) & 255,
+		(num >> 8) & 255,
+		num & 255
+	];
+}
+
+function luminance([r, g, b]) {
+	const a = [r, g, b].map(v => {
+		v /= 255;
+		return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+	});
+	return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+}
+
+function contrastRatio(rgb1, rgb2) {
+	const l1 = luminance(rgb1);
+	const l2 = luminance(rgb2);
+	return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function checkContrast() {
+	const dark = refs.colorDark.value;
+	const light = refs.colorLight.value;
+	const rgb1 = hexToRgb(dark);
+	const rgb2 = hexToRgb(light);
+	const ratio = contrastRatio(rgb1, rgb2);
+	const warningDiv = document.getElementById("contrastWarning");
+	if (ratio < 4.5) {
+		warningDiv.textContent = `⚠️ Warning: The contrast between QR color and background is low (ratio: ${ratio.toFixed(2)}). This may reduce scan reliability. Use a darker QR color or lighter background.`;
+		warningDiv.style.display = "block";
+		lastContrastWarning = true;
+	} else {
+		warningDiv.textContent = "";
+		warningDiv.style.display = "none";
+		lastContrastWarning = false;
+	}
+}
+
+function isValidHexColor(value) {
+	return /^#[0-9a-fA-F]{6}$/.test(value);
+}
+
+function syncHexInputs() {
+	refs.colorDarkHex.value = refs.colorDark.value;
+	refs.colorLightHex.value = refs.colorLight.value;
+}
+
+function syncColorFromHex(target) {
+	const source = target === "dark" ? refs.colorDarkHex : refs.colorLightHex;
+	const output = target === "dark" ? refs.colorDark : refs.colorLight;
+	const value = (source.value || "").trim();
+	if (!isValidHexColor(value)) {
+		return;
+	}
+	output.value = value.toLowerCase();
+	scheduleLivePreview();
+}
+
+function getRenderKey(payload) {
+	return [
+		payload,
+		refs.size.value,
+		refs.ecc.value,
+		refs.colorDark.value,
+		refs.colorLight.value,
+		refs.logoScale.value,
+		logoFingerprint
+	].join("|");
+}
+
+function toggleFields() {
+	const type = refs.type.value;
+	refs.data.style.display = (type === "wifi" || type === "email" || type === "sms" || type === "vcard") ? "none" : "block";
+	refs.wifiFields.style.display = type === "wifi" ? "block" : "none";
+	refs.emailFields.style.display = type === "email" ? "block" : "none";
+	refs.smsFields.style.display = type === "sms" ? "block" : "none";
+	refs.vcardFields.style.display = type === "vcard" ? "block" : "none";
+}
+
+function sanitizeValue(value) {
+	return (value || "").trim();
+}
+
+function buildPayload() {
+	const type = refs.type.value;
+
+	if (type === "text") {
+		return sanitizeValue(refs.data.value);
+	}
+
+	if (type === "phone") {
+		const phone = sanitizeValue(refs.data.value);
+		return phone ? `tel:${phone}` : "";
+	}
+
+	if (type === "email") {
+		const to = sanitizeValue(refs.emailTo.value);
+		const subject = encodeURIComponent(sanitizeValue(refs.emailSubject.value));
+		const body = encodeURIComponent(sanitizeValue(refs.emailBody.value));
+		if (!to) {
+			return "";
+		}
+		let mailto = `mailto:${to}`;
+		const query = [];
+		if (subject) {
+			query.push(`subject=${subject}`);
+		}
+		if (body) {
+			query.push(`body=${body}`);
+		}
+		if (query.length) {
+			mailto += `?${query.join("&")}`;
+		}
+		return mailto;
+	}
+
+	if (type === "sms") {
+		const number = sanitizeValue(refs.smsNumber.value);
+		const body = encodeURIComponent(sanitizeValue(refs.smsBody.value));
+		if (!number) {
+			return "";
+		}
+		return body ? `smsto:${number}:${decodeURIComponent(body)}` : `smsto:${number}`;
+	}
+
+	if (type === "vcard") {
+		const name = sanitizeValue(refs.vName.value);
+		const org = sanitizeValue(refs.vOrg.value);
+		const phone = sanitizeValue(refs.vPhone.value);
+		const email = sanitizeValue(refs.vEmail.value);
+		if (!name && !phone && !email) {
+			return "";
+		}
+		return [
+			"BEGIN:VCARD",
+			"VERSION:3.0",
+			`FN:${name}`,
+			org ? `ORG:${org}` : "",
+			phone ? `TEL:${phone}` : "",
+			email ? `EMAIL:${email}` : "",
+			"END:VCARD"
+		].filter(Boolean).join("\n");
+	}
+
+	if (type === "wifi") {
+		const ssid = sanitizeValue(refs.ssid.value);
+		const pass = sanitizeValue(refs.password.value);
+		const encryption = refs.encryption.value;
+		if (!ssid) {
+			return "";
+		}
+		const encodedPass = encryption === "nopass" ? "" : pass;
+		return `WIFI:T:${encryption};S:${ssid};P:${encodedPass};;`;
+	}
+
+	return "";
+}
+
+function validatePayload(payload) {
+	if (!payload) {
+		return "Please provide valid data to generate a QR code.";
+	}
+	if (payload.length > 1500) {
+		return "Input is too long. Please reduce content size for reliable scanning.";
+	}
+	return "";
+}
+
+function ensureQrInstance() {
+	if (!qr) {
+		qr = new QRCode(refs.qrcode, {
+			text: "placeholder",
+			width: Number(refs.size.value),
+			height: Number(refs.size.value),
+			colorDark: refs.colorDark.value,
+			colorLight: refs.colorLight.value,
+			correctLevel: eccMap[refs.ecc.value] || QRCode.CorrectLevel.M
+		});
+	}
+}
+
+function drawCenteredLogo(canvas) {
+	if (!logoImage) {
+		return;
+	}
+	const ctx = canvas.getContext("2d");
+	const logoScale = Number(refs.logoScale.value) / 100;
+	const logoSize = Math.max(22, Math.floor(canvas.width * logoScale));
+	const x = Math.floor((canvas.width - logoSize) / 2);
+	const y = Math.floor((canvas.height - logoSize) / 2);
+	const padding = Math.floor(logoSize * 0.18);
+	const radius = Math.floor(logoSize * 0.2);
+
+	ctx.fillStyle = refs.colorLight.value;
+	ctx.fillRect(x - padding, y - padding, logoSize + padding * 2, logoSize + padding * 2);
+
+	ctx.save();
+	ctx.beginPath();
+	ctx.moveTo(x + radius, y);
+	ctx.lineTo(x + logoSize - radius, y);
+	ctx.quadraticCurveTo(x + logoSize, y, x + logoSize, y + radius);
+	ctx.lineTo(x + logoSize, y + logoSize - radius);
+	ctx.quadraticCurveTo(x + logoSize, y + logoSize, x + logoSize - radius, y + logoSize);
+	ctx.lineTo(x + radius, y + logoSize);
+	ctx.quadraticCurveTo(x, y + logoSize, x, y + logoSize - radius);
+	ctx.lineTo(x, y + radius);
+	ctx.quadraticCurveTo(x, y, x + radius, y);
+	ctx.closePath();
+	ctx.clip();
+	ctx.drawImage(logoImage, x, y, logoSize, logoSize);
+	ctx.restore();
+}
+
+function getCurrentCanvas() {
+	const canvas = refs.qrcode.querySelector("canvas");
+	if (canvas) {
+		return canvas;
+	}
+	const img = refs.qrcode.querySelector("img");
+	if (!img || !img.complete) {
+		return null;
+	}
+	const fallbackCanvas = document.createElement("canvas");
+	fallbackCanvas.width = img.naturalWidth || Number(refs.size.value);
+	fallbackCanvas.height = img.naturalHeight || Number(refs.size.value);
+	const fallbackCtx = fallbackCanvas.getContext("2d");
+	fallbackCtx.drawImage(img, 0, 0);
+	return fallbackCanvas;
+}
+
+function updateShareUrl() {
+	const params = new URLSearchParams();
+	const payload = buildPayload();
+
+	if (payload) {
+		params.set("payload", payload);
+	}
+	params.set("type", refs.type.value);
+	params.set("size", refs.size.value);
+	params.set("ecc", refs.ecc.value);
+	params.set("dark", refs.colorDark.value);
+	params.set("light", refs.colorLight.value);
+	params.set("preset", refs.preset.value);
+	params.set("logoscale", refs.logoScale.value);
+
+	const optionalFields = {
+		data: refs.data.value,
+		ssid: refs.ssid.value,
+		password: refs.password.value,
+		encryption: refs.encryption.value,
+		emailto: refs.emailTo.value,
+		emailsubject: refs.emailSubject.value,
+		emailbody: refs.emailBody.value,
+		smsnumber: refs.smsNumber.value,
+		smsbody: refs.smsBody.value,
+		vname: refs.vName.value,
+		vorg: refs.vOrg.value,
+		vphone: refs.vPhone.value,
+		vemail: refs.vEmail.value
+	};
+
+	Object.entries(optionalFields).forEach(([key, value]) => {
+		const cleaned = sanitizeValue(value);
+		if (cleaned) {
+			params.set(key, cleaned);
+		}
+	});
+
+	const base = window.location.href.split("?")[0];
+	const shareUrl = params.toString() ? `${base}?${params.toString()}` : base;
+	history.replaceState(null, "", shareUrl);
+	return shareUrl;
+}
+
+function applyPreset() {
+	const presetValue = refs.preset.value;
+	if (!presetValue || !presetMap[presetValue]) {
+		return;
+	}
+	refs.type.value = "text";
+	toggleFields();
+	refs.data.value = presetMap[presetValue];
+	scheduleLivePreview();
+}
+
+function loadStateFromQuery() {
+	const params = new URLSearchParams(window.location.search);
+	if (!params.toString()) {
+		return;
+	}
+
+	const setValue = (refKey, paramKey) => {
+		if (params.has(paramKey) && refs[refKey]) {
+			refs[refKey].value = params.get(paramKey);
+		}
+	};
+
+	setValue("type", "type");
+	setValue("size", "size");
+	setValue("ecc", "ecc");
+	setValue("colorDark", "dark");
+	setValue("colorLight", "light");
+	setValue("preset", "preset");
+	setValue("logoScale", "logoscale");
+	setValue("data", "data");
+	setValue("ssid", "ssid");
+	setValue("password", "password");
+	setValue("encryption", "encryption");
+	setValue("emailTo", "emailto");
+	setValue("emailSubject", "emailsubject");
+	setValue("emailBody", "emailbody");
+	setValue("smsNumber", "smsnumber");
+	setValue("smsBody", "smsbody");
+	setValue("vName", "vname");
+	setValue("vOrg", "vorg");
+	setValue("vPhone", "vphone");
+	setValue("vEmail", "vemail");
+
+	toggleFields();
+
+	if (buildPayload()) {
+		generateQR();
+		setStatus("Loaded state from share URL.", false);
+	}
+}
+
+function generateQR() {
+	const payload = buildPayload();
+	const validationError = validatePayload(payload);
+
+	if (validationError) {
+		setStatus(validationError, true);
+		return;
+	}
+
+	const size = Number(refs.size.value);
+	const renderKey = getRenderKey(payload);
+	refs.qrcode.innerHTML = "";
+	qr = new QRCode(refs.qrcode, {
+		text: payload,
+		width: size,
+		height: size,
+		colorDark: refs.colorDark.value,
+		colorLight: refs.colorLight.value,
+		correctLevel: eccMap[refs.ecc.value] || QRCode.CorrectLevel.M
+	});
+
+	setTimeout(() => {
+		const canvas = getCurrentCanvas();
+		if (canvas) {
+			drawCenteredLogo(canvas);
+		}
+	}, 0);
+
+	lastPayload = payload;
+	lastRenderKey = renderKey;
+	updateShareUrl();
+	setStatus("QR code generated successfully.", false);
+}
+
+function downloadPNG() {
+	const canvas = getCurrentCanvas();
+	const img = refs.qrcode.querySelector("img");
+
+	if (!canvas && !img) {
+		setStatus("Generate a QR code before downloading.", true);
+		return;
+	}
+
+	const href = canvas ? canvas.toDataURL("image/png") : img.src;
+	const link = document.createElement("a");
+	link.href = href;
+	link.download = "qrcode.png";
+	link.click();
+}
+
+function canvasToSvgDataUrl(canvas) {
+	const width = canvas.width;
+	const height = canvas.height;
+	const ctx = canvas.getContext("2d");
+	const imageData = ctx.getImageData(0, 0, width, height).data;
+	const dark = refs.colorDark.value;
+	const light = refs.colorLight.value;
+	let paths = "";
+
+	for (let y = 0; y < height; y++) {
+		for (let x = 0; x < width; x++) {
+			const i = (y * width + x) * 4;
+			const alpha = imageData[i + 3];
+			const isDark = alpha > 0 && imageData[i] < 128;
+			if (isDark) {
+				paths += `<rect x=\"${x}\" y=\"${y}\" width=\"1\" height=\"1\"/>`;
+			}
+		}
+	}
+
+	const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 ${width} ${height}\"><rect width=\"100%\" height=\"100%\" fill=\"${light}\"/><g fill=\"${dark}\">${paths}</g></svg>`;
+	return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function downloadSVG() {
+	const canvas = getCurrentCanvas();
+	if (!canvas) {
+		setStatus("Generate a QR code before downloading SVG.", true);
+		return;
+	}
+	const link = document.createElement("a");
+	link.href = canvasToSvgDataUrl(canvas);
+	link.download = "qrcode.svg";
+	link.click();
+}
+
+async function copyToClipboard() {
+	const canvas = getCurrentCanvas();
+	if (!canvas || !navigator.clipboard || !window.ClipboardItem) {
+		setStatus("Clipboard image copy is not supported in this browser.", true);
+		return;
+	}
+
+	try {
+		const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+		await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+		setStatus("QR image copied to clipboard.", false);
+	} catch (error) {
+		setStatus("Could not copy image. Try downloading instead.", true);
+	}
+}
+
+async function copyShareLink() {
+	const shareUrl = updateShareUrl();
+	if (!navigator.clipboard) {
+		setStatus("Clipboard is not available in this browser.", true);
+		return;
+	}
+	try {
+		await navigator.clipboard.writeText(shareUrl);
+		setStatus("Share link copied to clipboard.", false);
+	} catch (error) {
+		setStatus("Could not copy share link. Please copy the URL manually.", true);
+	}
+}
+
+function handleLogoUpload(event) {
+	const file = event.target.files && event.target.files[0];
+	if (!file) {
+		logoImage = null;
+		logoFingerprint = "";
+		scheduleLivePreview();
+		return;
+	}
+	if (!file.type.startsWith("image/")) {
+		setStatus("Please upload a valid image file for the logo.", true);
+		return;
+	}
+	const reader = new FileReader();
+	reader.onload = () => {
+		const img = new Image();
+		img.onload = () => {
+			const maxDim = 512;
+			const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+			const w = Math.max(1, Math.floor(img.width * ratio));
+			const h = Math.max(1, Math.floor(img.height * ratio));
+			const optimized = document.createElement("canvas");
+			optimized.width = w;
+			optimized.height = h;
+			const octx = optimized.getContext("2d");
+			octx.drawImage(img, 0, 0, w, h);
+			const optimizedImage = new Image();
+			optimizedImage.onload = () => {
+				logoImage = optimizedImage;
+				logoFingerprint = `${file.name}-${file.size}-${file.lastModified}-${w}x${h}`;
+				setStatus("Logo loaded and optimized. Regenerating preview.", false);
+				scheduleLivePreview();
+			};
+			optimizedImage.src = optimized.toDataURL("image/png", 0.92);
+		};
+		img.src = reader.result;
+	};
+	reader.readAsDataURL(file);
+}
+
+function removeLogo() {
+	refs.logoInput.value = "";
+	logoImage = null;
+	logoFingerprint = "";
+	scheduleLivePreview();
+	setStatus("Logo removed.", false);
+}
+
+function swapColors() {
+	const dark = refs.colorDark.value;
+	refs.colorDark.value = refs.colorLight.value;
+	refs.colorLight.value = dark;
+	syncHexInputs();
+	scheduleLivePreview();
+}
+
+function resetColors() {
+	refs.colorDark.value = "#000000";
+	refs.colorLight.value = "#ffffff";
+	syncHexInputs();
+	scheduleLivePreview();
+}
+
+function clearForm() {
+	refs.data.value = "";
+	refs.ssid.value = "";
+	refs.password.value = "";
+	refs.emailTo.value = "";
+	refs.emailSubject.value = "";
+	refs.emailBody.value = "";
+	refs.smsNumber.value = "";
+	refs.smsBody.value = "";
+	refs.vName.value = "";
+	refs.vOrg.value = "";
+	refs.vPhone.value = "";
+	refs.vEmail.value = "";
+	refs.preset.value = "";
+	refs.logoInput.value = "";
+	logoImage = null;
+	logoFingerprint = "";
+	lastRenderKey = "";
+	resetColors();
+	refs.qrcode.innerHTML = "";
+	lastPayload = "";
+	history.replaceState(null, "", window.location.href.split("?")[0]);
+	setStatus("Form cleared.", false);
+}
+
+let debounceTimer = null;
+function scheduleLivePreview() {
+	clearTimeout(debounceTimer);
+	debounceTimer = setTimeout(() => {
+		const payload = buildPayload();
+			if (!payload) {
+				return;
+			}
+			const renderKey = getRenderKey(payload);
+			if (renderKey === lastRenderKey) {
+			return;
+		}
+		generateQR();
+	}, 220);
+}
+
+refs.type.addEventListener("change", () => {
+	toggleFields();
+	scheduleLivePreview();
+});
+
+refs.preset.addEventListener("change", applyPreset);
+refs.logoInput.addEventListener("change", handleLogoUpload);
+refs.removeLogoBtn.addEventListener("click", removeLogo);
+refs.swapColorsBtn.addEventListener("click", swapColors);
+refs.resetColorsBtn.addEventListener("click", resetColors);
+
+refs.colorDark.addEventListener("input", () => {
+	syncHexInputs();
+    checkContrast();
+	scheduleLivePreview();
+});
+refs.colorLight.addEventListener("input", () => {
+	syncHexInputs();
+    checkContrast();
+	scheduleLivePreview();
+});
+refs.colorDarkHex.addEventListener("change", () => syncColorFromHex("dark"));
+refs.colorLightHex.addEventListener("change", () => syncColorFromHex("light"));
+
+refs.swatches.addEventListener("click", (event) => {
+	const target = event.target.closest(".swatch-btn");
+	if (!target) {
+		return;
+	}
+	refs.colorDark.value = target.dataset.dark;
+	refs.colorLight.value = target.dataset.light;
+	syncHexInputs();
+	scheduleLivePreview();
+});
+
+[...document.querySelectorAll("input, select, textarea")].forEach(el => {
+	el.addEventListener("input", scheduleLivePreview);
+	el.addEventListener("change", scheduleLivePreview);
+});
+
+refs.generateBtn.addEventListener("click", generateQR);
+refs.clearBtn.addEventListener("click", clearForm);
+refs.downloadPngBtn.addEventListener("click", downloadPNG);
+refs.downloadSvgBtn.addEventListener("click", downloadSVG);
+refs.copyBtn.addEventListener("click", copyToClipboard);
+refs.copyShareBtn.addEventListener("click", copyShareLink);
+
+toggleFields();
+ensureQrInstance();
+loadStateFromQuery();
+syncHexInputs();
+checkContrast();
+setStatus("Ready. Enter content and your QR preview updates automatically.", false);
+
+</script>
+
+</body>
+</html>
